@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { SHARE_IMAGE } from "@/lib/share";
 import { Inter, Instrument_Serif } from "next/font/google";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -23,10 +24,11 @@ export const metadata: Metadata = {
     title: "Krk Threading Salon & Spa — North Hollywood",
     description,
     url: "/",
-    images: [{ url: "/og.jpg", width: 1200, height: 630, alt: "A technician threading a client's eyebrows at Krk" }],
+    // the salon's logo badge on the site's blush background; ?v= busts platforms' preview caches
+    images: [SHARE_IMAGE],
     locale: "en_US",
   },
-  twitter: { card: "summary_large_image", title: "Krk Threading Salon & Spa — North Hollywood", description, images: ["/og.jpg"] },
+  twitter: { card: "summary_large_image", title: "Krk Threading Salon & Spa — North Hollywood", description, images: [{ url: "/og.jpg?v=2", alt: "Krk Threading Salon and Spa logo" }] },
   alternates: { canonical: "/" },
 };
 
@@ -47,7 +49,7 @@ const jsonLd = {
   name: salon.name,
   url: salon.url,
   telephone: "+1-323-831-7180",
-  image: `${salon.url}/og.jpg`,
+  image: `${salon.url}/og.jpg?v=2`,
   logo: `${salon.url}/icon.png`,
   address: {
     "@type": "PostalAddress",

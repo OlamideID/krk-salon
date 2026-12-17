@@ -54,7 +54,7 @@ export const socials = {
   instagram: { label: "Instagram", href: "https://www.instagram.com/krkthreading/", icon: "instagram" as const },
   facebook: { label: "Facebook", href: "https://www.facebook.com/KrkThreadingSalonandSpa/", icon: "facebook" as const },
   yelp: { label: "Yelp", href: "https://www.yelp.com/biz/krk-threading-salon-and-spa-north-hollywood", icon: "yelp" as const },
-  google: { label: "Google", href: "https://goo.gl/maps/mnr6hVquZDMskSjL7", icon: "google" as const },
+  google: { label: "Google Business", href: "https://goo.gl/maps/mnr6hVquZDMskSjL7", icon: "googlebusiness" as const },
   x: { label: "X (Twitter)", href: "https://twitter.com/krkthreading", icon: "x" as const },
   youtube: { label: "YouTube", href: "https://www.youtube.com/@krkthreadingsalonandspa1578", icon: "youtube" as const },
 } as const;

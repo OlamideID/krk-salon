@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { share } from "@/lib/share";
 import { img, salon } from "@/lib/content";
 import PageHead from "@/components/sub/PageHead";
 import RiseIn from "@/components/ui/RiseIn";
@@ -11,6 +12,7 @@ export const metadata: Metadata = {
   title: "About",
   description: "A friendly beauty salon on Lankershim Blvd in North Hollywood: threading, facials, waxing, lashes and more.",
   alternates: { canonical: "/about" },
+  ...share("About", "A friendly beauty salon on Lankershim Blvd in North Hollywood: threading, facials, waxing, lashes and more.", "/about"),
 };
 
 export default function AboutPage() {

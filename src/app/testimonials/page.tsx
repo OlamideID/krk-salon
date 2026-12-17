@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { share } from "@/lib/share";
 import { reviews, reviewsUrl, formatDate } from "@/lib/content";
 import PageHead from "@/components/sub/PageHead";
 import s from "@/components/sub/Sub.module.css";
@@ -7,6 +8,7 @@ export const metadata: Metadata = {
   title: "Testimonials",
   description: "What clients say about Krk Threading Salon and Spa in North Hollywood, from Yelp.",
   alternates: { canonical: "/testimonials" },
+  ...share("Testimonials", "What clients say about Krk Threading Salon and Spa in North Hollywood, from Yelp.", "/testimonials"),
 };
 
 export default function TestimonialsPage() {

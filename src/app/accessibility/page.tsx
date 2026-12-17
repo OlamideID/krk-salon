@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
+import { share } from "@/lib/share";
 import { salon } from "@/lib/content";
 import PageHead from "@/components/sub/PageHead";
 
 export const metadata: Metadata = {
   title: "Accessibility Statement",
   alternates: { canonical: "/accessibility" },
+  ...share("Accessibility Statement", "How Krk Threading Salon and Spa makes this website accessible.", "/accessibility"),
 };
 
 // TODO: client to review this statement (and add a named contact if they want one).

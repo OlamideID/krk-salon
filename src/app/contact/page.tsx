@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { share } from "@/lib/share";
 import { salon, hours, fullAddress } from "@/lib/content";
 import PageHead from "@/components/sub/PageHead";
 import MapEmbed from "@/components/ui/MapEmbed";
@@ -9,6 +10,7 @@ export const metadata: Metadata = {
   title: "Contact",
   description: `Contact Krk Threading Salon and Spa, ${fullAddress}. Call ${salon.phone} or send us a message.`,
   alternates: { canonical: "/contact" },
+  ...share("Contact", `Contact Krk Threading Salon and Spa, ${fullAddress}. Call ${salon.phone} or send us a message.`, "/contact"),
 };
 
 export default function ContactPage() {

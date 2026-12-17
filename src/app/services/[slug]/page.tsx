@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { share } from "@/lib/share";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { servicePages, salon } from "@/lib/content";
@@ -23,6 +24,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
     title: `${p.name} in North Hollywood`,
     description: p.intro.slice(0, 155),
     alternates: { canonical: `/services/${p.slug}` },
+    ...share(`${p.name} in North Hollywood`, p.intro.slice(0, 155), `/services/${p.slug}`),
   };
 }
 
