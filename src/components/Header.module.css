@@ -1,0 +1,97 @@
+/* Brief §6.2 header, §6.3 menu */
+.root { display: contents; }
+
+.header {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 999;
+  display: flex; justify-content: space-between; align-items: flex-start;
+  padding: 1.5rem 2rem; transition: all 0.2s ease; will-change: transform;
+  pointer-events: none;
+}
+.header > * { pointer-events: auto; }
+
+.brand {
+  width: 16rem; display: inline-flex; align-items: center; gap: 0.75rem; flex: none; margin-top: -1rem;
+  text-decoration: none; color: var(--fonts-100);
+}
+.logo { width: 11rem; height: 11rem; object-fit: contain; transition: opacity 0.2s, width 0.35s ease, height 0.35s ease; filter: drop-shadow(0 0.4rem 0.8rem #2c143326); }
+.brand:hover .logo { opacity: 0.85; }
+/* full size at the top of the page (like the old site); smaller once you scroll so it never covers content */
+.scrolled .logo { width: 6rem; height: 6rem; }
+
+.main {
+  position: relative; z-index: 2; display: flex; align-items: center; justify-content: center; gap: 1.5rem;
+  height: 3rem; padding: 0.5rem; border-radius: 99rem; background: var(--menu); color: var(--pill-ink);
+}
+.menuBtn {
+  background: none; border: 0; display: flex; align-items: center; gap: 0.75rem;
+  padding: 0.5rem 0 0.5rem 0.5rem; transition: opacity 0.2s; color: var(--pill-ink); border-radius: 99rem;
+}
+.menuBtn:hover { opacity: 0.64; }
+.burger { width: 1.65rem; height: 1.65rem; display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; }
+.burger i { position: absolute; width: 1.65rem; height: 0.0625rem; min-height: 1px; background: var(--pill-ink); transform-origin: center; }
+.menuLabel { flex: none; width: 3rem; text-align: left; }
+
+.theme {
+  position: relative; width: 2rem; height: 2rem; border-radius: 50%; border: 1px solid var(--menu-colors);
+  background: transparent; color: var(--pill-ink); display: flex; align-items: center; justify-content: center;
+  transition: border-color 0.2s;
+}
+.theme::after { content: ""; position: absolute; inset: -0.4rem; border-radius: 50%; } /* larger touch target */
+.theme:hover { border-color: var(--fonts-64); }
+.theme svg { width: 1rem; height: 1rem; }
+.moon { display: none !important; }
+:global(.body:not(.light)) .moon { display: block !important; }
+:global(.body:not(.light)) .sun { display: none !important; }
+
+.prc { height: 2rem; padding: 0 0.55rem; border-radius: 99rem; background: var(--prc); display: flex; align-items: center; }
+.prc span { width: 2.5rem; text-align: center; font-variant-numeric: tabular-nums; }
+
+.right { width: 16rem; display: flex; justify-content: flex-end; align-items: center; gap: 0.65rem; }
+.call {
+  position: relative; flex: none; width: 2rem; height: 2rem; border-radius: 50%; border: 1px solid var(--fonts-20);
+  background: var(--mainbg); color: var(--fonts-100); display: flex; align-items: center; justify-content: center;
+  transition: border-color 0.2s;
+}
+.call::after { content: ""; position: absolute; inset: -0.4rem; border-radius: 50%; }
+.call:hover { border-color: var(--fonts-64); }
+.call svg { width: 1rem; height: 1rem; }
+
+/* ---- menu */
+.menu {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 998;
+  display: flex; justify-content: center; padding-top: 0.75rem; pointer-events: none; transition: all 0.2s;
+}
+.menuMain { width: 18rem; display: flex; justify-content: center; align-items: flex-start; }
+.card {
+  display: flex; flex-direction: column; gap: 3rem; width: 15rem; height: 0; padding: 0;
+  transform: translateY(2rem); border-radius: 2rem; background: var(--dots-pattern); overflow: hidden; pointer-events: auto;
+}
+.item { display: flex; flex-direction: column; gap: 0.65rem; opacity: 0; }
+.list { display: flex; flex-direction: column; gap: 0.2rem; }
+.row { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.item a:not(:global(.btn)) { text-decoration: none; color: var(--fonts-100); transition: opacity 0.2s; display: inline-block; }
+.item a:not(:global(.btn)):hover { opacity: 0.64; }
+.lined { border-top: 1px solid var(--fonts-20); padding-top: 1.5rem; }
+.last { padding-top: 3rem; }
+.auth { display: none; }
+.isOpen {}
+
+@media screen and (max-width: 767px) {
+  .header { align-items: flex-start; padding: 1.2rem 1rem; }
+  .brand { width: auto; }
+  .logo { width: 6.5rem; height: 6.5rem; }
+  .scrolled .logo { width: 4.5rem; height: 4.5rem; }
+  .brand { margin-top: -0.5rem; }
+  .right { display: none; }
+  .menu { justify-content: flex-end; padding-right: 0.65rem; }
+  .menuMain { width: 16.2rem; }
+  .card { gap: 2rem; }
+  .item { padding-bottom: 1rem; }
+  .last { padding-top: 1rem; }
+  .auth { display: flex; flex-direction: row; gap: 0.25rem; }
+  .auth :global(.btn) { flex: 1; }
+}
+
+/* social links in the menu: brand mark + name */
+.item a.social { display: inline-flex; align-items: center; gap: 0.45rem; }
+.socialIcon { width: 1.1rem; height: 1.1rem; flex: none; }

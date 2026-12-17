@@ -1,0 +1,74 @@
+/* Brief §6.7 (Four steps) */
+.list { margin-top: 8rem; }
+.wrap { position: relative; display: flex; flex-direction: column; }
+.mainWrap { position: relative; overflow: hidden; }
+.slide { position: relative; height: 100vh; min-height: 40rem; }
+/* reading hold: earlier slides are taller, so the next one arrives only after half a screen of scroll */
+@media (prefers-reduced-motion: no-preference) {
+  .slide:not(:last-child) { height: calc(150vh); }
+}
+.contentWrap { width: 100%; height: 100vh; min-height: 40rem; perspective: 250vw; position: relative; }
+.content {
+  --ink: #3a1d43;
+  position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: flex-start;
+  padding: 7.5rem 3rem 3rem; color: #3a1d43; overflow: hidden;
+}
+.s1 { background: linear-gradient(180deg, #f9d6c8 0%, #efcfdc 48%, #d8c5f1 100%); }
+.s2 { background: linear-gradient(180deg, #f6d0d9 0%, #e7c9e8 50%, #cdb9ef 100%); }
+.s3 { background: linear-gradient(180deg, #f8dccd 0%, #f1cfe0 50%, #dcc3ee 100%); }
+.s4 { background: linear-gradient(180deg, #efd2ea 0%, #e2c6ef 50%, #c9b6f0 100%); }
+
+.titleRow { display: flex; justify-content: space-between; align-items: flex-start; gap: 2rem; }
+.h { font-size: 4.6rem; line-height: 1; font-weight: 400; letter-spacing: -0.14rem; max-width: 40rem; }
+.h :global(.it) { font-size: 1.08em; letter-spacing: -0.04rem; }
+.numWrap { display: flex; flex-direction: column; align-items: flex-end; text-align: right; }
+.num { font-size: 8.5rem; line-height: 0.85; font-weight: 500; letter-spacing: -0.4rem; white-space: nowrap; }
+.numCap { font-size: 0.875rem; line-height: 1.4; font-weight: 500; color: #4d2b56; }
+.numCap:first-child { margin-bottom: 0.5rem; }
+.numCap:last-child { margin-top: 0.75rem; }
+
+.info { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; margin-top: 2.6rem; max-width: 64rem; }
+.tag { display: flex; align-items: center; gap: 0.7rem; font-size: 1.45rem; font-weight: 500; letter-spacing: -0.03rem; line-height: 1.3; }
+.tag i { flex: none; width: 0.8rem; height: 0.8rem; border-radius: 50%; background: #b9a4ea; }
+.p { margin: 0.6rem 0 0 1.5rem; font-size: 1.15rem; line-height: 1.4; color: #4d2b56; max-width: 24rem; }
+
+.row { display: flex; gap: 1rem; height: min(30rem, 40vh); margin-top: 3.5rem; }
+.card { position: relative; flex: 1; border-radius: 1.6rem; overflow: hidden; box-shadow: 0 1.5rem 3rem #3a1d431a; }
+.w { flex: 1.95; }
+.cardPh { position: absolute !important; inset: 0; }
+.pick { outline: 3px solid #fff; outline-offset: -3px; }
+.chip {
+  position: absolute; top: 0.8rem; left: 0.8rem; z-index: 2; display: flex; align-items: center; gap: 0.4rem;
+  padding: 0.35rem 0.7rem; border-radius: 99rem; background: #ffffffd9; color: #3a1d43; font-size: 0.72rem; font-weight: 500;
+}
+.cap {
+  position: absolute; left: 0.8rem; right: 0.8rem; bottom: 0.8rem; z-index: 2; height: 2.8rem; min-height: 40px; padding: 0 1rem;
+  border-radius: 1rem; display: flex; align-items: center; justify-content: space-between;
+  background: #2c143399; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  color: #fff; font-size: 0.85rem; font-weight: 500; text-decoration: none; transition: background 0.2s;
+}
+.cap:hover { background: #2c1433c7; }
+.cap:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+
+@media screen and (max-width: 991px) {
+  .content { padding: 6.5rem 2rem 2rem; }
+  .h { font-size: 3.6rem; }
+  .num { font-size: 6rem; }
+}
+@media screen and (max-width: 767px) {
+  .list { margin-top: 5rem; }
+  .content { padding: 6rem 1rem 1.25rem; }
+  .h { font-size: 2.25rem; letter-spacing: -0.05rem; }
+  .num { font-size: 3.4rem; letter-spacing: -0.12rem; }
+  .titleRow { flex-direction: column; gap: 0.75rem; }
+  .numWrap { align-items: flex-start; text-align: left; flex-direction: row; flex-wrap: wrap; align-items: baseline; gap: 0 0.5rem; }
+  .numCap { font-size: 0.75rem; }
+  .numCap:first-child, .numCap:last-child { margin: 0; }
+  .info { grid-template-columns: 1fr; gap: 1rem; margin-top: 1.5rem; }
+  .tag { font-size: 1.05rem; }
+  .p { font-size: 0.9rem; margin-top: 0.3rem; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 11rem 8rem; height: auto; gap: 0.5rem; margin-top: 2rem; }
+  .w { grid-column: span 2; }
+  .card:nth-child(4) { display: none; }
+  .cap { height: 2.2rem; min-height: 0; font-size: 0.75rem; }
+}

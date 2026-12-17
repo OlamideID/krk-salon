@@ -1,0 +1,43 @@
+.watch { display: flex; gap: 4rem; padding: 9rem 2rem 7rem; border-bottom: 1px solid var(--lines); }
+.left { flex: none; width: 38rem; padding-top: 2rem; display: flex; flex-direction: column; align-items: flex-start; gap: 3.5rem; }
+.h { font-size: 4.6rem; line-height: 1.02; font-weight: 400; letter-spacing: -0.14rem; }
+.h :global(.it) { font-size: 1.06em; }
+.link {
+  font-size: 0.95rem; font-weight: 500; text-decoration: underline; text-decoration-color: var(--fonts-30);
+  text-underline-offset: 0.25em; padding: 0.35rem 0; margin-top: auto;
+}
+.link:hover { text-decoration-color: currentColor; }
+
+.frame { flex: 1; position: relative; aspect-ratio: 16 / 9; border-radius: 2rem; overflow: hidden; background: var(--secondbg); }
+.iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.poster { position: absolute; inset: 0; border: 0; padding: 0; background: none; display: block; cursor: pointer; }
+.posterPh { position: absolute !important; inset: 0; }
+.posterPh img { transition: transform 700ms cubic-bezier(0.2, 0.7, 0.2, 1); }
+.poster:hover .posterPh img { transform: scale(1.03); }
+.play {
+  position: absolute; left: 50%; top: 50%; width: 6.8rem; height: 4.8rem; margin: -2.4rem 0 0 -3.4rem;
+  display: flex; align-items: center; justify-content: center;
+  filter: drop-shadow(0 0.75rem 1.5rem #2c143359); transition: transform 0.2s;
+}
+.play svg { width: 100%; height: 100%; }
+.yt { transition: fill 0.2s; }
+.poster:hover .play { transform: scale(1.06); }
+.poster:hover .yt { fill: #cc0000; }
+.poster:focus-visible { outline: none; }
+.poster:focus-visible .play { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 1rem; }
+
+@media screen and (max-width: 991px) {
+  .watch { flex-direction: column; gap: 2rem; }
+  .left { width: 100%; gap: 2rem; }
+  .link { margin-top: 0; }
+}
+@media screen and (max-width: 767px) {
+  .watch { padding: 5rem 1rem; }
+  .h { font-size: 2.5rem; letter-spacing: -0.06rem; }
+  .frame { border-radius: 1.25rem; }
+  .play { width: 4.25rem; height: 3rem; margin: -1.5rem 0 0 -2.125rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .posterPh img, .play { transition: none; }
+  .poster:hover .posterPh img { transform: none; }
+}

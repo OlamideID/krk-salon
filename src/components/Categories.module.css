@@ -1,0 +1,67 @@
+/* Categories triptych: adapted from the React + Tailwind spec (see decisions.md) */
+.section { display: grid; grid-template-columns: 1fr; background: var(--mainbg); padding: 0; }
+
+.card {
+  position: relative; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start;
+  overflow: hidden; padding: 1.5rem; min-height: 25rem; isolation: isolate;
+}
+
+.media { position: absolute; inset: 0; z-index: -2; transition: transform 700ms cubic-bezier(0.2, 0.7, 0.2, 1); }
+.card:hover .media, .card:focus-within .media { transform: scale(1.05); }
+.photo, .video { position: absolute !important; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+/* Scrim: bottom gradient + flat wash (spec) + a left gradient under the vertical type for contrast */
+.scrim {
+  position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    linear-gradient(to top, #2c143380 0%, #2c143300 45%),
+    linear-gradient(to right, var(--scrim-left, #2c143366) 0%, #2c143300 55%),
+    #2c14331a;
+  transition: opacity 500ms ease;
+}
+.scrim::after {
+  content: ""; position: absolute; inset: 0; opacity: 0; transition: opacity 500ms ease;
+  background: linear-gradient(to top, #2c14331f 0%, #2c143300 60%), #2c14330f;
+}
+.card:hover .scrim::after, .card:focus-within .scrim::after { opacity: 1; }
+
+.name {
+  position: relative; z-index: 10; color: #fff;
+  writing-mode: vertical-lr; transform: rotate(180deg);
+  font-family: var(--font-inter), Arial, sans-serif;
+  font-size: clamp(3rem, 7vw, 8rem); font-weight: 500; letter-spacing: -0.04em; line-height: 0.9;
+  transition: transform 500ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  text-shadow: 0 0 2.5rem #2c143340;
+}
+/* rotated 180°, so +translateY moves it up on screen */
+.card:hover .name, .card:focus-within .name { transform: rotate(180deg) translateY(0.5rem); }
+
+/* Link styled as the spec's btn-primary (white pill + shine), shadows tinted #2c1433 */
+.btn {
+  position: relative; z-index: 10; margin-top: auto; overflow: hidden;
+  display: inline-flex; align-items: center; justify-content: center; min-height: 44px;
+  padding: 0.75rem 2rem; border-radius: 99rem; background: #fff; color: #2c1433;
+  font-size: 0.875rem; font-weight: 500; line-height: 1.25; text-decoration: none; white-space: nowrap;
+  box-shadow: 0 1px 2px #2c14331f, 0 0.5rem 1.5rem -0.5rem #2c143359, inset 0 -1px 0 #2c143314;
+  transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+.btn::before {
+  content: ""; position: absolute; top: 0; bottom: 0; left: -75%; width: 50%;
+  background: linear-gradient(100deg, #ffffff00 0%, #f3e6f0cc 50%, #ffffff00 100%);
+  transform: skewX(-20deg); transition: left 0.6s ease; pointer-events: none;
+}
+.btn:hover { box-shadow: 0 1px 2px #2c14332e, 0 0.75rem 2rem -0.5rem #2c143373, inset 0 -1px 0 #2c143314; transform: translateY(-1px); }
+.btn:hover::before { left: 125%; }
+.btn:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+
+@media screen and (min-width: 640px) {
+  .card { padding: 2rem; min-height: 31rem; }
+}
+@media screen and (min-width: 768px) {
+  .section { grid-template-columns: repeat(3, 1fr); }
+  .card { padding: 3rem; min-height: min(47rem, 100svh); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .media, .name, .btn, .btn::before, .scrim::after { transition: none; }
+  .card:hover .media, .card:focus-within .media { transform: none; }
+}

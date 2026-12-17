@@ -1,0 +1,25 @@
+.footer {
+  display: flex; align-items: flex-end; justify-content: space-between; gap: 2rem; flex-wrap: wrap;
+  padding: 2.5rem 2rem 2rem; border-top: 1px solid var(--lines);
+}
+.serving { flex: 1 1 100%; display: flex; flex-direction: column; gap: 0.5rem; padding-bottom: 2rem; border-bottom: 1px solid var(--lines); }
+.place { font-size: 2.6rem; line-height: 1.05; letter-spacing: -0.08rem; }
+.services { display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; margin-top: 0.75rem; }
+.services a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 500; text-decoration: underline; text-decoration-color: var(--fonts-30); text-underline-offset: 0.25em; }
+.services a:hover { text-decoration-color: currentColor; }
+.trending { max-width: 52rem; }
+.brand { display: flex; align-items: center; gap: 1rem; }
+.logo { width: 11rem; height: 11rem; object-fit: contain; }
+.social { display: inline-flex !important; align-items: center; gap: 0.5rem; min-height: 44px; }
+.icon { width: 1.15rem; height: 1.15rem; flex: none; }
+.nav ul { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; }
+.nav a {
+  display: inline-block; padding: 0.4rem 0; font-size: 0.875rem; font-weight: 500; text-decoration: none; color: var(--fonts-100);
+  transition: opacity 0.2s;
+}
+.nav a:hover { opacity: 0.64; }
+@media screen and (max-width: 767px) {
+  .footer { flex-direction: column; align-items: flex-start; padding: 2rem 1rem; gap: 1.5rem; }
+  .logo { width: 7rem; height: 7rem; }
+  .place { font-size: 1.8rem; }
+}

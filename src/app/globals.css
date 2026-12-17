@@ -1,42 +1,147 @@
+/* Krk: global tokens, resets, fluid root scale and utilities.
+   Values follow docs/reshoot-brief.md §3–§5; departures are logged in docs/decisions.md. */
+
+/* ---------------------------------------------------------------- fluid root (brief §4) */
+html { font-size: 1.484375rem; }
+@media screen and (max-width: 2560px) { html { font-size: calc(-0.006009615384615419rem + 0.9314903846153846vw); } }
+@media screen and (max-width: 1728px) { html { font-size: calc(-0.009345794392523143rem + 0.9345794392523362vw); } }
+@media screen and (max-width: 991px)  { html { font-size: calc(0.021640258215962493rem + 1.8779342723004695vw); } }
+@media screen and (max-width: 767px)  { html { font-size: calc(-0.0025905678851174934rem + 4.14490861618799vw); } }
+
+/* ---------------------------------------------------------------- type scale */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --h1: 5.5rem; --h2: 7.5rem; --h25: 4rem; --h3: 3.25rem;
+  --body2: 1rem; --tag: 1.125rem; --title1: 1rem; --title2: 0.875rem; --title3: 1.5rem; --btn: 1.0625rem;
+}
+@media screen and (max-width: 991px) { :root { --h1: 4.5rem; --h2: 5.5rem; } }
+@media screen and (max-width: 767px) {
+  :root { --h1: 2.5rem; --h2: 2.25rem; --h25: 2.25rem; --h3: 1.5rem; --body2: 0.875rem; --tag: 1rem; }
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ---------------------------------------------------------------- colour tokens (brief §5) */
+.body {
+  --mainbg: #0b090d; --mainbg-gradient: #0b090d00;
+  --fonts-100: #f6e9f4; --fonts-64: #e2d2df; --fonts-50: #e2d2df; --fonts-30: #f6e9f44d; --fonts-20: #f6e9f433;
+  --secondbg: #141117; --lines: #25202a; --menu: #272030; --pill-ink: #f6e9f4; --menu-colors: #ffffff2e;
+  --prc: #ffffff1f; --dots-pattern: #1b171f; --dash: #18141c;
+  --btn-bg: #cbb6ea; --btn-ink: #2c1433; --accent: #e58fb6;
+  --flash-a: #c05ae0; --flash-b: #f28db5;
+  --card: #18141c; --card-2: #ffffff0f;
+}
+.body.light {
+  --mainbg: #f9f0f5; --mainbg-gradient: #f9f0f500;
+  --fonts-100: #3a1d43; --fonts-64: #5a3a63; --fonts-50: #5a3a63; --fonts-30: #3a1d434d; --fonts-20: #3a1d4333;
+  --secondbg: #f3e6f0; --lines: #e8d7e4; --menu: #cbb6ea; --pill-ink: #3a1d43; --menu-colors: #3a1d432b;
+  --prc: #3a1d431a; --dots-pattern: #ecdcef; --dash: #25142d;
+  --flash-a: #b14bd9;
+  --card: #ffffff; --card-2: #3a1d430d;
 }
 
-html,
+/* ---------------------------------------------------------------- resets */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { overscroll-behavior: none; }
+html { -webkit-text-size-adjust: 100%; }
 body {
-  max-width: 100vw;
-  overflow-x: hidden;
-}
-
-body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--mainbg);
+  color: var(--fonts-100);
+  display: flex;
+  flex-flow: column;
+  min-height: 100svh;
+  font-family: var(--font-inter), Arial, sans-serif;
+  font-size: 1rem; /* brief: 1vw. See decisions.md */
+  line-height: 1.5;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
+a { color: inherit; }
+img, svg, video { display: block; }
+button { font: inherit; color: inherit; cursor: pointer; }
+input, textarea, select { font: inherit; color: inherit; }
+:focus { outline: none; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+ul, ol { list-style: none; }
+address { font-style: normal; }
 
-* {
-  box-sizing: border-box;
-  padding: 0;
-  margin: 0;
+main.page { display: flex; flex-direction: column; min-height: 100svh; overflow: hidden; }
+
+/* ---------------------------------------------------------------- utilities (brief §4) */
+.it { font-family: var(--font-serif), Georgia, serif; font-style: italic; font-weight: 400; letter-spacing: -0.01em; }
+.u-h1 { font-size: var(--h1); line-height: 0.94; font-weight: 400; letter-spacing: -0.165rem; }
+.u-h3 { font-size: var(--h3); line-height: 1.05; font-weight: 500; letter-spacing: -0.1rem; }
+.u-body-2 { font-size: var(--body2); line-height: 1.25; font-weight: 400; }
+.u-tag { font-size: var(--tag); line-height: 1.5; font-weight: 400; }
+.u-title-2 { font-size: var(--title2); line-height: 1.5; font-weight: 500; letter-spacing: -0.01313rem; }
+.u-title-3 { font-size: var(--title3); line-height: 1.5; font-weight: 500; letter-spacing: -0.01313rem; }
+.u-small-text-1 { font-size: 0.75rem; line-height: 1.5; font-weight: 400; }
+.u-small-text-2 { font-size: 0.625rem; line-height: 1; font-weight: 500; letter-spacing: -0.0125rem; text-transform: uppercase; }
+.u-btn { font-size: var(--btn); line-height: 1.2; font-weight: 400; letter-spacing: -0.02125rem; }
+.u-fonts-50 { color: var(--fonts-50); }
+.u-fonts-64 { color: var(--fonts-64); }
+@media screen and (max-width: 767px) {
+  /* quality floor: labels never render below 11–12px */
+  .u-small-text-1 { font-size: max(0.75rem, 12px); }
+  .u-small-text-2 { font-size: max(0.625rem, 11px); }
 }
 
-a {
-  color: inherit;
-  text-decoration: none;
+.sr-only {
+  position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+.skip-link {
+  position: fixed; left: 1rem; top: 1rem; z-index: 10000; padding: 0.75rem 1.25rem; border-radius: 99rem;
+  background: var(--btn-bg); color: var(--btn-ink); text-decoration: none; transform: translateY(-300%);
+}
+.skip-link:focus-visible { transform: none; }
+
+/* ---------------------------------------------------------------- photo tile */
+.ph { position: relative; overflow: hidden; background-color: var(--secondbg); }
+.ph > img { object-fit: cover; }
+
+/* ---------------------------------------------------------------- primary pill (brief §6.2) */
+.btn {
+  height: 3rem; min-height: 44px; padding: 0.875rem 1.5rem; border-radius: 99rem;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--btn-bg); color: var(--btn-ink); text-decoration: none; white-space: nowrap;
+  border: 0; transition: all 0.2s;
+}
+.btn:hover { background: var(--accent); }
+
+/* ---------------------------------------------------------------- hover-stagger (brief §8.7) */
+.hs {
+  position: relative; display: inline-block; overflow: hidden; vertical-align: top;
+  -webkit-mask: linear-gradient(#000 0 0) center / 100% 70% no-repeat;
+          mask: linear-gradient(#000 0 0) center / 100% 70% no-repeat;
+}
+.hs__a, .hs__b { display: block; white-space: pre; }
+.hs__b { position: absolute; left: 0; top: 100%; }
+.hs .c { display: inline-block; }
+
+/* ---------------------------------------------------------------- keyframes */
+@keyframes spinStep { to { transform: rotate(360deg); } }
+@keyframes hero-row {
+  from { transform: translate(var(--tx, 0%), var(--ty, 0%)); }
+  to { transform: translate(var(--tx-end, 0%), var(--ty-end, -100%)); }
+}
+@keyframes columnanima { from { transform: translateY(0%); } to { transform: translateY(-100%); } }
+@keyframes marquee { from { transform: translateX(0%); } to { transform: translateX(-100%); } }
+
+/* ---------------------------------------------------------------- reduced motion (brief §9) */
+@media (prefers-reduced-motion: reduce) {
+  .preloader { display: none !important; }
+  .rm-still { animation: none !important; }
 }
 
-@media (prefers-color-scheme: dark) {
-  html {
-    color-scheme: dark;
-  }
+/* ---------------------------------------------------------------- shared subpage layout */
+.sub__wrap { padding: 13.5rem 2rem 6rem; display: flex; flex-direction: column; gap: 4rem; }
+.sub__head { display: flex; flex-direction: column; gap: 2rem; max-width: 60rem; }
+.sub__title { font-size: 4.6rem; line-height: 1.02; font-weight: 400; letter-spacing: -0.14rem; }
+.sub__title .it { font-size: 1.06em; }
+.sub__lead { font-size: 1.35rem; line-height: 1.45; color: var(--fonts-64); max-width: 42rem; }
+.prose { display: flex; flex-direction: column; gap: 1rem; max-width: 42rem; font-size: 1.15rem; line-height: 1.55; }
+.todo { font-size: 0.875rem; color: var(--fonts-64); }
+@media screen and (max-width: 767px) {
+  .sub__wrap { padding: 9rem 1rem 4rem; gap: 2.5rem; }
+  .sub__title { font-size: 2.5rem; letter-spacing: -0.06rem; }
+  .sub__lead { font-size: 1.05rem; }
+  .prose { font-size: 1rem; }
 }

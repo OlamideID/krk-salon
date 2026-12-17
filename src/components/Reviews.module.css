@@ -1,0 +1,28 @@
+.reviews { padding: 9rem 2rem 7rem; display: flex; flex-direction: column; gap: 4rem; border-bottom: 1px solid var(--lines); }
+.head { display: flex; flex-direction: column; gap: 3.5rem; max-width: 60rem; }
+.h { font-size: 4.6rem; line-height: 1.02; font-weight: 400; letter-spacing: -0.14rem; }
+.h :global(.it) { font-size: 1.06em; }
+
+/* masonry: every review whole and readable at once */
+.grid { columns: 3 22rem; column-gap: 1.25rem; }
+.card {
+  break-inside: avoid; margin-bottom: 1.25rem; border-radius: 1.6rem; background: var(--secondbg); padding: 2rem;
+  display: flex; flex-direction: column; gap: 1.5rem;
+}
+.quote { margin: 0; }
+.meta { display: flex; flex-direction: column; gap: 0.15rem; }
+.link {
+  align-self: flex-start; display: inline-flex; align-items: center; min-height: 44px;
+  font-size: 0.875rem; font-weight: 500; color: var(--fonts-100);
+  text-decoration: underline; text-decoration-color: var(--fonts-30); text-underline-offset: 0.25em;
+  transition: text-decoration-color 0.2s;
+}
+.link:hover { text-decoration-color: currentColor; }
+
+@media screen and (max-width: 767px) {
+  .reviews { padding: 5rem 1rem; gap: 2.5rem; }
+  .head { gap: 2rem; }
+  .h { font-size: 2.5rem; letter-spacing: -0.06rem; }
+  .grid { columns: 1; }
+  .card { padding: 1.5rem; margin-bottom: 0.75rem; }
+}

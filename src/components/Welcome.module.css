@@ -1,0 +1,40 @@
+.welcome { display: flex; flex-direction: column; gap: 5rem; padding: 9rem 2rem 7rem; border-top: 1px solid var(--lines); }
+.top { display: flex; gap: 4rem; }
+.left { flex: none; width: 38rem; padding-top: 2rem; display: flex; flex-direction: column; gap: 3.5rem; }
+.h { font-size: 4.6rem; line-height: 1.02; font-weight: 400; letter-spacing: -0.14rem; }
+.h :global(.it) { font-size: 1.06em; }
+.copy { flex: 1; max-width: 46rem; padding-top: 2rem; display: flex; flex-direction: column; gap: 1.25rem; font-size: 1.2rem; line-height: 1.55; color: var(--fonts-100); }
+.more, .read {
+  align-self: flex-start; display: inline-flex; align-items: center; gap: 0.5rem; min-height: 44px;
+  font-weight: 500; color: var(--fonts-100); text-decoration: underline; text-decoration-color: var(--fonts-30);
+  text-underline-offset: 0.25em; transition: text-decoration-color 0.2s;
+}
+.more:hover, .read:hover { text-decoration-color: currentColor; }
+
+.cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem; }
+.card {
+  position: relative; display: flex; flex-direction: column; border-radius: 1.6rem; overflow: hidden; background: var(--secondbg);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.card:hover { transform: translateY(-0.35rem); box-shadow: 0 1.5rem 3rem #3a1d431f; }
+.ph { position: relative; aspect-ratio: 4 / 3; }
+.body { flex: 1; display: flex; flex-direction: column; gap: 0.75rem; padding: 1.5rem; }
+.name { font-size: 1.6rem; line-height: 1.15; font-weight: 500; letter-spacing: -0.04rem; }
+.teaser { flex: 1; font-size: 1rem; line-height: 1.5; color: var(--fonts-64); }
+/* the whole card is the link target */
+.read::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+.read:focus-visible { outline: none; }
+.read:focus-visible::after { outline: 2px solid var(--fonts-100); outline-offset: -2px; }
+
+@media screen and (max-width: 991px) {
+  .top { flex-direction: column; gap: 2rem; }
+  .left { width: 100%; gap: 2rem; }
+  .copy { padding-top: 0; }
+  .cards { grid-template-columns: 1fr 1fr; }
+}
+@media screen and (max-width: 767px) {
+  .welcome { padding: 5rem 1rem; gap: 3rem; }
+  .h { font-size: 2.5rem; letter-spacing: -0.06rem; }
+  .copy { font-size: 1rem; }
+  .cards { grid-template-columns: 1fr; gap: 0.75rem; }
+}

@@ -1,0 +1,63 @@
+/* Brief §6.4 */
+.hero {
+  --R: min(22vw, 35svh);
+  position: relative; width: 100%; height: 100svh; min-height: 56rem; padding: 2rem 2rem 4rem;
+  display: flex; justify-content: center; align-items: flex-end; overflow: hidden;
+}
+
+.wrap { position: relative; z-index: 2; width: 100%; display: flex; justify-content: center; align-items: flex-end; }
+.cell { flex: 1; display: flex; }
+.end { justify-content: flex-end; }
+.end a { text-decoration: none; padding: 0.5rem 0; }
+.copy { position: absolute; white-space: nowrap; padding: 0.5rem 0; }
+
+/* chip list: all eight chips, whole and at full strength (no scrolling, no edge fades) */
+.slider {
+  position: absolute; top: 10rem; bottom: 10rem; right: 2rem; z-index: 3;
+  display: flex; justify-content: flex-end; align-items: center;
+}
+.row { display: grid; justify-items: end; gap: 0.5rem; }
+.chip {
+  padding: 0.35rem 1rem 0.4rem; border: 1px solid var(--fonts-20); border-radius: 0.5rem; background: var(--mainbg);
+  white-space: nowrap; font-size: 1rem; font-weight: 500; line-height: 1.5; color: var(--fonts-100);
+}
+
+/* ring */
+.ringWrap {
+  position: absolute; inset: 0; z-index: 3; display: flex; align-items: center; justify-content: center;
+  pointer-events: none; padding-top: 2.5rem;
+}
+.ring { position: relative; width: calc(var(--R) * 2.9); height: calc(var(--R) * 2.9); display: flex; align-items: center; justify-content: center; }
+.deg { position: absolute; }
+.card {
+  position: relative; top: calc(var(--R) * -1);
+  width: calc(var(--R) * 0.37); height: calc(var(--R) * 0.44); border-radius: calc(var(--R) * 0.12);
+  background: var(--lines); overflow: hidden; display: flex; align-items: center; justify-content: center;
+}
+.photo { flex: none; width: calc(var(--R) * 0.52); height: calc(var(--R) * 0.52); }
+
+/* headline */
+.center {
+  position: absolute; inset: 0; z-index: 4; display: flex; align-items: center; justify-content: center;
+  pointer-events: none; padding-top: 2.5rem;
+}
+.title {
+  pointer-events: auto; font-size: calc(var(--R) * 0.172); line-height: 0.98; font-weight: 400; letter-spacing: -0.04em;
+  text-align: center; color: var(--fonts-100);
+}
+.title :global(.it) { font-size: 1.08em; letter-spacing: -0.02em; }
+
+@media screen and (max-width: 991px) {
+  .hero { --R: min(30vw, 30svh); min-height: 52rem; }
+  .slider { top: auto; bottom: 5.5rem; left: 0; right: 0; height: 2.5rem; justify-content: center; }
+  .slider { height: auto; padding: 0 1rem; }
+  .row { display: flex; flex-wrap: wrap; justify-content: center; max-width: 44rem; }
+}
+@media screen and (max-width: 767px) {
+  .hero { --R: min(35vw, 28svh); min-height: 42rem; padding: 8rem 1rem 2rem; }
+  .ringWrap, .center { bottom: 7rem; }
+  .slider { bottom: 4.75rem; }
+  .title { font-size: calc(var(--R) * 0.165); }
+  .row { gap: 0.35rem; }
+  .chip { padding: 0.3rem 0.6rem; font-size: 0.875rem; }
+}

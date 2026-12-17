@@ -1,0 +1,60 @@
+/* Brief §6.5 (How it works) */
+.how { position: relative; display: flex; flex-direction: column; padding: 9rem 2rem 7rem; border-top: 1px solid var(--lines); }
+.main { display: flex; align-items: stretch; gap: 4rem; }
+.left { flex: none; width: 38rem; padding-top: 2rem; display: flex; flex-direction: column; gap: 3.5rem; }
+.h { font-size: 4.6rem; line-height: 1.02; font-weight: 400; letter-spacing: -0.14rem; }
+.h :global(.it) { font-size: 1.06em; }
+
+/* The three phrases: always all visible, full strength (a colour flash steps down them) */
+.right { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 2.5rem; padding: 2rem 0; }
+.phrase { font-size: 6.5rem; line-height: 1; font-weight: 500; letter-spacing: -0.24rem; white-space: nowrap; color: var(--fonts-100); }
+.phrase :global(.it) { font-size: 1.06em; font-weight: 400; letter-spacing: -0.1rem; }
+
+.bottom { display: flex; align-items: flex-start; margin-top: 4.5rem; padding-top: 2.5rem; border-top: 1px solid var(--lines); }
+.bLeft { flex: none; width: 38rem; }
+.bLeft h3 { font-weight: 400; }
+/* carousel: tiles size to their name, so every name sits inside its tile */
+.menu { flex: 1; min-width: 0; overflow: hidden; border-radius: 1rem; }
+.track { display: flex; gap: 1.25rem; width: max-content; will-change: transform; }
+.tile {
+  flex: none; min-width: 13rem; height: 9.5rem; padding: 0 2.5rem; border-radius: 1rem; background: var(--secondbg);
+  display: flex; align-items: center; justify-content: center; color: var(--fonts-100);
+}
+
+/* wordmark styles a–e */
+.wm { font-size: 1.65rem; line-height: 1; white-space: nowrap; }
+.a { font-weight: 600; letter-spacing: -0.06rem; }
+.b { font-family: var(--font-serif), Georgia, serif; font-style: italic; font-size: 2rem; }
+.c { font-weight: 400; letter-spacing: 0.32rem; text-transform: uppercase; font-size: 1.05rem; }
+.d { font-weight: 500; letter-spacing: -0.03rem; }
+.d i { display: inline-block; width: 0.42em; height: 0.42em; border-radius: 50%; background: currentColor; margin-right: 0.3em; vertical-align: 0.12em; }
+.e { font-weight: 400; letter-spacing: 0.05rem; }
+
+@media screen and (max-width: 991px) {
+  .main { flex-direction: column; gap: 0; }
+  .left { width: 100%; gap: 2rem; padding-bottom: 3rem; }
+  .right { gap: 1.5rem; }
+  .bottom { flex-direction: column; gap: 1.25rem; }
+  .bLeft, .menu { width: 100%; }
+}
+@media screen and (max-width: 767px) {
+  .how { padding: 5rem 1rem; }
+  .h { font-size: 2.5rem; letter-spacing: -0.06rem; }
+  .right { gap: 1rem; padding: 0; }
+  .phrase { font-size: 2.6rem; letter-spacing: -0.08rem; }
+  .bottom { margin-top: 2.5rem; }
+  .track { gap: 0.75rem; }
+  .tile { min-width: 9rem; height: 5.5rem; padding: 0 1.5rem; }
+  .wm { font-size: 1.15rem; }
+  .b { font-size: 1.4rem; }
+  .c { font-size: 0.75rem; }
+}
+
+
+/* reduced motion: no sliding; all ten wrap into view and names may wrap inside their tile */
+@media (prefers-reduced-motion: reduce) {
+  .track { width: auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr)); }
+  .tile { min-width: 0; padding: 0 1rem; }
+  .wm { white-space: normal; text-align: center; }
+  .c { letter-spacing: 0.18rem; }
+}

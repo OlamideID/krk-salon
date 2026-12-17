@@ -1,0 +1,85 @@
+/* Brief §6.6 (Photoshoots panel) */
+.ai { display: flex; flex-direction: column; padding: 0; margin-top: -6.5rem; padding-top: 6.5rem; }
+.top {
+  position: relative; width: 100%; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start;
+  height: 70rem; padding: 5rem; border-radius: 3rem; background: var(--secondbg); overflow: hidden;
+}
+
+.spark {
+  position: absolute; bottom: 1rem; right: 1rem; z-index: 5; width: 4rem; height: 4rem; border-radius: 50%;
+  background: #fff; color: #2c1433; display: flex; align-items: center; justify-content: center; transition: all 0.2s;
+}
+.spark svg { width: 2rem; height: 2rem; }
+.spark:hover { background: var(--accent); transform: scale(0.9); }
+
+.tag { position: relative; z-index: 2; display: flex; align-items: center; gap: 0.5rem; }
+.tag i { width: 0.25rem; height: 0.25rem; border-radius: 50%; background: var(--fonts-30); }
+
+.title { position: relative; z-index: 2; display: flex; flex-direction: column; gap: 1rem; width: 44rem; }
+.h { width: 100%; }
+.p { width: 80%; }
+
+/* showcase strip */
+.grid {
+  position: absolute; top: 5rem; left: 5rem; right: 0; height: 45rem;
+  display: flex; align-items: center; gap: 3.5rem; pointer-events: none;
+}
+.input { flex: none; width: 17.5rem; height: 26.5rem; border-radius: 2rem; border: 1px solid var(--mainbg); }
+.arrow { flex: none; width: 1.5rem; height: 1.5rem; color: var(--fonts-64); }
+.dash {
+  flex: 1; display: flex; border-radius: 2rem 0 0 2rem; overflow: hidden; background: var(--dash); color: #f6e9f4;
+  border: 1px solid var(--mainbg); border-right: 0;
+}
+.dMain { flex: 1; min-width: 0; padding: 1.6rem 0 1.6rem 1.6rem; display: flex; flex-direction: column; gap: 1.2rem; }
+.dHead { display: flex; justify-content: space-between; align-items: center; padding-right: 1.6rem; }
+.dTitle { font-size: 1.1rem; font-weight: 500; line-height: 1.3; }
+.dSub { font-size: 0.72rem; font-weight: 400; color: #f6e9f4; margin-top: 0.15rem; }
+.dPill {
+  pointer-events: auto; height: 2.2rem; min-height: 32px; padding: 0 1rem; border-radius: 99rem; background: #cbb6ea; color: #2c1433;
+  font-size: 0.78rem; font-weight: 500; display: inline-flex; align-items: center; gap: 0.4rem; text-decoration: none; transition: background 0.2s;
+}
+.dPill:hover { background: var(--accent); }
+.dPill:focus-visible { outline-color: #f6e9f4; }
+.dGrid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.7rem; padding-right: 1.6rem; }
+.cell { position: relative; aspect-ratio: 3 / 4; border-radius: 1rem; overflow: hidden; background: #ffffff0d; }
+.cellPh { position: absolute !important; inset: 0; background: #ffffff0d; }
+.badge {
+  position: absolute; top: 0.55rem; right: 0.55rem; z-index: 2; width: 1.35rem; height: 1.35rem; border-radius: 50%;
+  background: #ffffffd9; color: #2c1433; display: flex; align-items: center; justify-content: center;
+}
+.badge svg { width: 0.75rem; height: 0.75rem; }
+.sel { outline: 2px solid #cbb6ea; outline-offset: -2px; }
+.sel .badge { background: #cbb6ea; }
+
+/* ≤991 collage */
+.alt { display: none; }
+.altT { border-radius: 0.5rem; width: 13rem; height: 13rem; flex: none; }
+.t { height: 18rem; }
+
+@media screen and (max-width: 991px) {
+  .top { height: 66rem; }
+  .grid { display: none; }
+  .alt {
+    position: absolute; top: 9rem; left: 0; right: 0; padding: 0 2rem;
+    display: flex; gap: 1rem; align-items: flex-start; justify-content: center;
+  }
+  .altCol { display: flex; flex-direction: column; gap: 1rem; padding-top: 2.5rem; }
+  .md { flex: 1; padding-top: 0; }
+  .md > :first-child { width: 100%; height: 24rem; }
+  .md > :nth-child(2) { width: 100%; height: 13rem; }
+}
+@media screen and (max-width: 767px) {
+  .top { border-radius: 1.5rem; height: 36.5rem; padding: 2rem; }
+  .spark { width: 2.5rem; height: 2.5rem; top: 1.35rem; right: 2rem; bottom: auto; }
+  .spark::after { content: ""; position: absolute; inset: -0.35rem; border-radius: 50%; }
+  .spark svg { width: 1.4rem; height: 1.4rem; }
+  .title, .h, .p { width: 100%; }
+  .brk { display: none; }
+  .alt { top: 5rem; padding: 0 1rem; gap: 0.5rem; }
+  .altCol { gap: 0.5rem; padding-top: 1.5rem; }
+  .md { padding-top: 0; }
+  .altT { width: 6rem; height: 6rem; }
+  .t { height: 8.5rem; }
+  .md > :first-child { height: 13rem; }
+  .md > :nth-child(2) { display: none; }
+}

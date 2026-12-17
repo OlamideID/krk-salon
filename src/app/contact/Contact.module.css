@@ -1,0 +1,38 @@
+.grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 3rem; align-items: start; }
+.form { display: flex; flex-direction: column; gap: 1.25rem; border-radius: 2rem; background: var(--secondbg); padding: 2.5rem; }
+.form button { align-self: flex-start; min-height: 48px; cursor: pointer; }
+.form button:disabled { cursor: progress; }
+.field { display: flex; flex-direction: column; gap: 0.45rem; }
+.field label { font-size: 0.95rem; font-weight: 500; color: var(--fonts-100); }
+.opt { font-weight: 400; color: var(--fonts-64); }
+.field input, .field textarea {
+  width: 100%; min-height: 48px; padding: 0.75rem 1rem; border-radius: 0.9rem; border: 1px solid var(--fonts-30);
+  background: var(--mainbg); color: var(--fonts-100); font: inherit; font-size: 1rem; transition: border-color 0.2s, box-shadow 0.2s;
+}
+.field textarea { resize: vertical; min-height: 9rem; }
+.field input:hover, .field textarea:hover { border-color: var(--fonts-64); }
+.field input:focus-visible, .field textarea:focus-visible { outline: none; border-color: var(--fonts-100); box-shadow: 0 0 0 3px var(--btn-bg); }
+.field [aria-invalid="true"] { border-color: #c2185b; }
+.err { font-size: 0.875rem; font-weight: 500; color: #b0124f; }
+:global(.body:not(.light)) .err { color: #ff8fb8; }
+.hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+.done { border-radius: 2rem; background: var(--secondbg); padding: 2.5rem; display: flex; flex-direction: column; gap: 0.75rem; }
+.done h2 { font-size: 2rem; font-weight: 500; letter-spacing: -0.04rem; }
+
+.side { display: flex; flex-direction: column; gap: 2rem; }
+.block { display: flex; flex-direction: column; gap: 0.5rem; }
+.phone { font-size: 2.6rem; line-height: 1.05; letter-spacing: -0.08rem; text-decoration: none; font-variant-numeric: tabular-nums; }
+.addr { font-size: 1.25rem; line-height: 1.4; font-style: normal; font-weight: 500; }
+.hours { border-collapse: collapse; width: 100%; max-width: 26rem; }
+.hours th, .hours td { padding: 0.45rem 0; border-bottom: 1px solid var(--lines); text-align: left; font-weight: 400; }
+.hours td { text-align: right; font-variant-numeric: tabular-nums; }
+.map { height: 24rem; }
+
+@media screen and (max-width: 991px) {
+  .grid { grid-template-columns: 1fr; }
+}
+@media screen and (max-width: 767px) {
+  .form, .done { padding: 1.5rem; border-radius: 1.5rem; }
+  .phone { font-size: 2rem; }
+  .map { height: 20rem; }
+}

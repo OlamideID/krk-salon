@@ -1,0 +1,348 @@
+{
+  "origin": "https://treadingnorthhollywood.com",
+  "fetchedAt": "2026-12-17T09:46:01.779Z",
+  "files": [
+    {
+      "file": "raw/favicon.ico",
+      "source": "https://treadingnorthhollywood.com/favicon.ico",
+      "foundOn": [
+        "/",
+        "/about_us",
+        "/facials",
+        "/microdermabrasion",
+        "/microblading",
+        "/bb-glow-facials",
+        "/testimonials",
+        "/gallery",
+        "/contact"
+      ],
+      "role": [
+        "favicon"
+      ],
+      "width": 16,
+      "height": 16,
+      "bytes": 324
+    },
+    {
+      "file": "raw/gallery-01.jpg",
+      "source": "https://treadingnorthhollywood.com/images/1008349/0_0.jpg",
+      "foundOn": [
+        "(gallery list)",
+        "/gallery"
+      ],
+      "role": [
+        "gallery",
+        "img"
+      ],
+      "width": 720,
+      "height": 900,
+      "bytes": 65090
+    },
+    {
+      "file": "raw/gallery-02.jpg",
+      "source": "https://treadingnorthhollywood.com/images/1008350/0_0.jpg",
+      "foundOn": [
+        "(gallery list)",
+        "/gallery"
+      ],
+      "role": [
+        "gallery",
+        "img"
+      ],
+      "width": 1440,
+      "height": 1800,
+      "bytes": 337646
+    },
+    {
+      "file": "raw/gallery-03.jpg",
+      "source": "https://treadingnorthhollywood.com/images/1008351/0_0.jpg",
+      "foundOn": [
+        "(gallery list)",
+        "/gallery"
+      ],
+      "role": [
+        "gallery",
+        "img"
+      ],
+      "width": 1440,
+      "height": 1800,
+      "bytes": 272230
+    },
+    {
+      "file": "raw/gallery-04.jpg",
+      "source": "https://treadingnorthhollywood.com/images/1008352/0_0.jpg",
+      "foundOn": [
+        "(gallery list)",
+        "/gallery"
+      ],
+      "role": [
+        "gallery",
+        "img"
+      ],
+      "width": 1440,
+      "height": 1800,
+      "bytes": 162923
+    },
+    {
+      "file": "raw/gallery-05.jpg",
+      "source": "https://treadingnorthhollywood.com/images/1008353/0_0.jpg",
+      "foundOn": [
+        "(gallery list)",
+        "/gallery"
+      ],
+      "role": [
+        "gallery",
+        "img"
+      ],
+      "width": 1440,
+      "height": 1800,
+      "bytes": 250730
+    },
+    {
+      "file": "raw/gallery-06.jpg",
+      "source": "https://treadingnorthhollywood.com/images/1008354/0_0.jpg",
+      "foundOn": [
+        "(gallery list)",
+        "/gallery"
+      ],
+      "role": [
+        "gallery",
+        "img"
+      ],
+      "width": 1169,
+      "height": 1169,
+      "bytes": 145501
+    },
+    {
+      "file": "raw/gallery-07.jpg",
+      "source": "https://treadingnorthhollywood.com/images/1008355/0_0.jpg",
+      "foundOn": [
+        "(gallery list)",
+        "/gallery"
+      ],
+      "role": [
+        "gallery",
+        "img"
+      ],
+      "width": 720,
+      "height": 900,
+      "bytes": 74986
+    },
+    {
+      "file": "raw/gallery-08.png",
+      "source": "https://treadingnorthhollywood.com/images/1009317/0_0.png",
+      "foundOn": [
+        "(gallery list)",
+        "/gallery"
+      ],
+      "role": [
+        "gallery",
+        "img"
+      ],
+      "width": 3024,
+      "height": 4032,
+      "bytes": 5304400
+    },
+    {
+      "file": "raw/gallery-09.png",
+      "source": "https://treadingnorthhollywood.com/images/1011961/0_0.png",
+      "foundOn": [
+        "(gallery list)",
+        "/gallery"
+      ],
+      "role": [
+        "gallery",
+        "img"
+      ],
+      "width": 3024,
+      "height": 4032,
+      "bytes": 4894014
+    },
+    {
+      "file": "raw/gallery-10.jpg",
+      "source": "https://treadingnorthhollywood.com/images/1011957/0_0.jpg",
+      "foundOn": [
+        "(gallery list)",
+        "/gallery"
+      ],
+      "role": [
+        "gallery",
+        "img"
+      ],
+      "width": 2741,
+      "height": 3689,
+      "bytes": 3573298
+    },
+    {
+      "file": "raw/img-1008345.jpg",
+      "source": "https://treadingnorthhollywood.com/images/1008345/0_0.jpg",
+      "foundOn": [
+        "/about_us"
+      ],
+      "role": [
+        "img"
+      ],
+      "width": 1400,
+      "height": 400,
+      "bytes": 43402
+    },
+    {
+      "file": "raw/img-1008346.jpg",
+      "source": "https://treadingnorthhollywood.com/images/1008346/0_0.jpg",
+      "foundOn": [
+        "/"
+      ],
+      "role": [
+        "img"
+      ],
+      "width": 1400,
+      "height": 730,
+      "bytes": 38072
+    },
+    {
+      "file": "raw/img-1008348.jpg",
+      "source": "https://treadingnorthhollywood.com/images/1008348/0_0.jpg",
+      "foundOn": [
+        "/"
+      ],
+      "role": [
+        "background"
+      ],
+      "width": 4122,
+      "height": 1844,
+      "bytes": 222462
+    },
+    {
+      "file": "raw/img-1008358.jpg",
+      "source": "https://treadingnorthhollywood.com/images/1008358/0_0.jpg",
+      "foundOn": [
+        "/"
+      ],
+      "role": [
+        "img"
+      ],
+      "width": 500,
+      "height": 500,
+      "bytes": 60438
+    },
+    {
+      "file": "raw/img-1008359.jpg",
+      "source": "https://treadingnorthhollywood.com/images/1008359/0_0.jpg",
+      "foundOn": [
+        "/microdermabrasion"
+      ],
+      "role": [
+        "img"
+      ],
+      "width": 1400,
+      "height": 400,
+      "bytes": 25463
+    },
+    {
+      "file": "raw/img-1008360.jpg",
+      "source": "https://treadingnorthhollywood.com/images/1008360/0_0.jpg",
+      "foundOn": [
+        "/"
+      ],
+      "role": [
+        "img"
+      ],
+      "width": 500,
+      "height": 500,
+      "bytes": 12296
+    },
+    {
+      "file": "raw/img-1008361.jpg",
+      "source": "https://treadingnorthhollywood.com/images/1008361/0_0.jpg",
+      "foundOn": [
+        "/microblading"
+      ],
+      "role": [
+        "img"
+      ],
+      "width": 1400,
+      "height": 400,
+      "bytes": 33945
+    },
+    {
+      "file": "raw/img-1008362.jpg",
+      "source": "https://treadingnorthhollywood.com/images/1008362/0_0.jpg",
+      "foundOn": [
+        "/"
+      ],
+      "role": [
+        "img"
+      ],
+      "width": 500,
+      "height": 500,
+      "bytes": 17756
+    },
+    {
+      "file": "raw/img-1008363.jpg",
+      "source": "https://treadingnorthhollywood.com/images/1008363/0_0.jpg",
+      "foundOn": [
+        "/bb-glow-facials"
+      ],
+      "role": [
+        "img"
+      ],
+      "width": 1400,
+      "height": 400,
+      "bytes": 27135
+    },
+    {
+      "file": "raw/img-1008364.jpg",
+      "source": "https://treadingnorthhollywood.com/images/1008364/0_0.jpg",
+      "foundOn": [
+        "/"
+      ],
+      "role": [
+        "img"
+      ],
+      "width": 500,
+      "height": 500,
+      "bytes": 24371
+    },
+    {
+      "file": "raw/img-1011955.jpg",
+      "source": "https://treadingnorthhollywood.com/images/1011955/0_0.jpg",
+      "foundOn": [
+        "/facials"
+      ],
+      "role": [
+        "img"
+      ],
+      "width": 1400,
+      "height": 400,
+      "bytes": 66607
+    },
+    {
+      "file": "raw/logo.png",
+      "source": "https://treadingnorthhollywood.com/images/1008347/0_0.png",
+      "foundOn": [
+        "/",
+        "/about_us",
+        "/facials",
+        "/microdermabrasion",
+        "/microblading",
+        "/bb-glow-facials",
+        "/testimonials",
+        "/gallery",
+        "/contact"
+      ],
+      "role": [
+        "logo",
+        "img"
+      ],
+      "width": 2874,
+      "height": 2894,
+      "bytes": 1135381
+    }
+  ],
+  "failures": [
+    {
+      "url": "https://treadingnorthhollywood.com/services",
+      "error": "HTTP 404"
+    }
+  ]
+}
